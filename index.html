@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUTDAILY | Your daily bit of football</title>
+    <style>
+        /* --- CSS STYLES (Make the site look good) --- */
+        :root {
+            --primary-color: #0047AB; /* Blue - Energetic */
+            --secondary-color: #D7263D; /* Black - Creative */
+            --accent-color: #FF6A00; /* Yellow - Bright */
+            --text-color: #0047AB;
+            --light-bg: #F4F4F4;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            padding: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+
+        }
+        /* Hero Section (Welcome Area) */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1551388749-6b3478890d58?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); 
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5); /* Dark overlay to make text readable */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #ff5041;
+        }
+
+        /* Sections */
+        .section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h2.section-title {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .center-text { text-align: center; }
+
+        /* Class Cards Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: var(--secondary-color);
+        }
+
+        .download-link {
+            display: block;
+            margin-top: 10px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .social-links {
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: var(--accent-color);
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            nav ul { flex-direction: column; display: none; background: #333; position: absolute; top: 60px; right: 0; width: 100%; text-align: center; padding: 20px 0;}
+            nav ul.active { display: flex; }
+            .menu-toggle { display: block; cursor: pointer; font-size: 1.5rem; }
+        }
+        @media (min-width: 769px) {
+            .menu-toggle { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">FOOTBALL NEWS</div>
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+            <nav>
+                <ul id="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#classes">News</a></li>
+                    <li><a href="#resources">Journalist blogs</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>WELCOME TO FUTDAILY</h1>
+            <p>Your destination for daily bit of football!.</p>
+            <a href="#classes" class="btn">Get Started</a>
+        </div>
+    </section>
+
+    <section id="classes" class="section">
+        <div class="center-text">
+            <h2 class="section-title">What Would u know today?</h2>
+        </div>
+        
+        <div class="card-grid">
+            <div class="card">
+                <h3>Leagues</h3>
+                <p>Laliga, Premier League, Bundesliga, Serie A</p>
+                <a href=" https://soulsportz007-cmyk.github.io/leagues/">📂 Open Leagues</a>
+            </div>
+
+            <div class="card">
+                <h3>Champions League</h3>
+                <p>Bracket, Standings</p>
+                <a href="https://www.uefa.com/uefachampionsleague/">📂 Open Champions League</a>
+            </div>
+
+            <div class="card">
+                <h3>Transfer News</h3>
+                <p>Exam prep and revision sheets.</p>
+                <a href="https://www.transfermarkt.co.in/">📂 Open Transfer News</a>
+            </div>
+
+            
+            </div>
+        </div>
+    </section>
+
+    <section id="resources" class="section">
+        <div class="center-text">
+            <h2 class="section-title"> Recent Updates by Journalists</h2>
+            <p>Sourced content from jornalists of all over india!.</p>
+        </div>
+        <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <h4>latest Uploads</h4>
+            <ul>
+                <li><a href="#" target="_blank">📄Thiago Silva decides to 𝒍𝒆𝒂𝒗𝒆 Fluminense and he’s available as 𝐟𝐫𝐞𝐞 𝐚𝐠𝐞𝐧𝐭! - Fabrizio Romano </a></li>
+                <li><a href="#" target="_blank">📄CONFIRMED: Xabi Alonso's biggest test will be the Spanish SuperCopa.- diorias</a></li>
+                <li><a href="#" target="_blank">📄Éder Militão will be 𝐎𝐔𝐓 for around 3️⃣-4️⃣ 𝐌𝐎𝐍𝐓𝐇𝐒 with new injury! 🤕❌- Fabrizio Romano </a></li>
+            </ul>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h3>FUTDAILY</h3>
+        <p>Daily dose of football!.</p>
+        <p>Created by <strong>Trideep</strong></p>
+        
+        <div class="social-links">
+            <a href="https://instagram.com/trideep_8s" target="_blank">📸 Instagram: @trideep_8s</a>
+            <br><br>
+            <a href="mailto:soulsportz007@gmail.com">✉️ Gmail: soulsportz007@gmail.com</a>
+        </div>
+        <p style="font-size: 0.8rem; margin-top: 20px; opacity: 0.7;">&copy; 2025 LearnIndia. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Simple script to toggle mobile menu
+        function toggleMenu() {
+            const nav = document.getElementById('nav-list');
+            nav.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
